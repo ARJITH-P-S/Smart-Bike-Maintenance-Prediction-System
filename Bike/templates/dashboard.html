@@ -1,0 +1,88 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+</head>
+<body>
+
+<div class="container-fluid p-4">
+
+    <!-- Header -->
+    <h3 class="mb-4 fw-bold">🏍️ Bike Dashboard</h3>
+
+    <!-- Top Cards -->
+    <div class="row g-4 mb-4">
+
+        <div class="col-md-3">
+            <div class="card dashboard-card">
+                <h6>Total Bikes</h6>
+                <h3>{{ total_bikes }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card dashboard-card neon-cyan">
+                <h6>Next Service</h6>
+                <h5>{{ next_service|default:"Not Scheduled" }}</h5>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card dashboard-card neon-pink">
+                <h6>Total Distance</h6>
+                <h5>{{ total_km }} km</h5>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card dashboard-card neon-purple">
+                <h6>Fuel Entries</h6>
+                <h3>{{ fuel_entries }}</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Main Section -->
+    <div class="row g-4">
+
+        <!-- Bike Info -->
+        <div class="col-md-6">
+            <div class="card p-4">
+                <h5 class="mb-3">Bike Details</h5>
+                <p><strong>Model:</strong> {{ bike.model }}</p>
+                <p><strong>Registration:</strong> {{ bike.registration_no }}</p>
+                <p><strong>Mileage:</strong> {{ bike.mileage }} km/l</p>
+            </div>
+        </div>
+
+        <!-- Recent Activities -->
+        <div class="col-md-6">
+            <div class="card p-4">
+                <h5 class="mb-3">Recent Activity</h5>
+                <ul class="list-group list-group-flush">
+                    {% for activity in activities %}
+                        <li class="list-group-item">
+                            {{ activity }}
+                        </li>
+                    {% empty %}
+                        <li class="list-group-item">No activity yet</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
